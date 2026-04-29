@@ -1,0 +1,100 @@
+{
+  "name": "@opensec/secbot",
+  "version": "2.0.3",
+  "description": "Secbot pure TypeScript security automation backend and CLI.",
+  "type": "commonjs",
+  "private": false,
+  "main": "server/dist/main.js",
+  "bin": {
+    "secbot": "npm-bin/secbot.js",
+    "secbot-server": "npm-bin/secbot-server.js"
+  },
+  "files": [
+    "server/dist",
+    "terminal-ui/dist",
+    "terminal-ui/package.json",
+    "scripts/run-product.js",
+    "README.md",
+    "README_CN.md",
+    "README_EN.md",
+    "LICENSE",
+    "docs/SECURITY_WARNING.md"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('server/dist',{recursive:true,force:true})\"",
+    "build": "tsc -p server/tsconfig.json",
+    "dev": "tsx watch server/src/main.ts",
+    "prestart": "npm run build",
+    "start": "node server/dist/main.js",
+    "start:stack": "node scripts/start_stack.js",
+    "start:latest": "node scripts/start_latest.js",
+    "start:tui": "npm --prefix terminal-ui run tui",
+    "typecheck": "tsc -p server/tsconfig.json --noEmit",
+    "lint": "eslint server/src/ -f unix",
+    "lint:fix": "eslint server/src/ -f unix --fix",
+    "format": "prettier --write \"server/src/**/*.ts\"",
+    "format:check": "prettier --check \"server/src/**/*.ts\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "prepack": "npm run build && npm run build:terminal-ui",
+    "build:terminal-ui": "tsc -p terminal-ui/tsconfig.json",
+    "pack:npm": "npm pack",
+    "release:build": "npm run clean && npm run build",
+    "release:pack": "npm run release:build && npm pack",
+    "release:verify": "node scripts/verify_release_package.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "security",
+    "pentest",
+    "agent",
+    "typescript",
+    "nestjs"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rlsxc/secbot.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/config": "^4.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "better-sqlite3": "^11.0.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "figlet": "^1.10.0",
+    "fuzzysort": "^3.0.0",
+    "ink": "^4.4.1",
+    "ink-markdown": "^1.0.4",
+    "ink-text-input": "^5.0.1",
+    "react": "^18.2.0"
+  },
+  "devDependencies": {
+    "@emnapi/core": "1.9.2",
+    "@emnapi/runtime": "1.9.2",
+    "@emnapi/wasi-threads": "1.2.1",
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/express": "^5.0.3",
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.2.0",
+    "@typescript-eslint/eslint-plugin": "^8.58.0",
+    "@typescript-eslint/parser": "^8.58.0",
+    "eslint": "^10.2.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-formatter-unix": "^9.0.1",
+    "prettier": "^3.8.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.8.3",
+    "vitest": "^4.1.2"
+  }
+}

@@ -1,0 +1,75 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# TypeScript 构建产物
+server/dist/
+terminal-ui/dist/
+/dist/
+desktop/dist/
+*.tsbuildinfo
+
+# IDE
+.vscode/
+.idea/
+.qoder/
+*.swp
+*.swo
+*~
+
+# 环境变量
+.env
+.env.local
+
+# 日志
+logs/
+*.log
+
+# 数据库
+*.db
+*.sqlite
+*.sqlite3
+agents.db
+
+# 数据目录（包含 SQLite 数据库和运行时数据）
+data/
+!data/.gitkeep
+
+# 缓存
+.cache/
+
+# Python 字节码与打包元数据（仓库中仍有脚本时）
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 子包构建产物
+packages/**/dist/
+
+# Expo
+app/.expo/
+
+# Tauri
+desktop/src-tauri/target/
+
+# 报告输出（含敏感扫描结果）
+reports/
+
+# 个人文档（不进入开源仓库）
+docs/personal/
+
+# 可执行文件
+*.exe
+bin/
+
+# 发布产物
+*.tgz
+
+# 其他
+.DS_Store
+*.bak
+*.tmp
+commit_msg.txt
+test-reports/

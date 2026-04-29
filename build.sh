@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")"
+
+echo "Building Secbot npm package..."
+npm run release:pack
+
+echo "Package created successfully."
+ls -1 secbot-*.tgz 2>/dev/null || true
